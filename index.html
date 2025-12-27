@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animação do Sol - Nascer e Pôr do Sol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            width: 9vh;
+            height: 16vh;
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to bottom, #87CEEB, #87CEEB);
+        }
+
+        .sky {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #87CEEB;
+            transition: background-color 0.3s ease;
+        }
+
+        .sun {
+            width: 20%;
+            height: 20%;
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 40px rgba(255, 200, 0, 0.8);
+            animation: sunArc 8s infinite ease-in-out;
+        }
+
+        @keyframes sunArc {
+            0% {
+                left: -15%;
+                bottom: 10%;
+                opacity: 1;
+            }
+            25% {
+                left: 15%;
+                bottom: 30%;
+                opacity: 1;
+            }
+            50% {
+                left: 50%;
+                bottom: 60%;
+                opacity: 1;
+            }
+            75% {
+                left: 85%;
+                bottom: 30%;
+                opacity: 1;
+            }
+            100% {
+                left: 115%;
+                bottom: 10%;
+                opacity: 1;
+            }
+        }
+
+        .sky-color {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            animation: skyColorChange 8s infinite ease-in-out;
+        }
+
+        @keyframes skyColorChange {
+            0% {
+                background-color: rgba(135, 206, 235, 1);
+            }
+            25% {
+                background-color: rgba(200, 230, 255, 1);
+            }
+            50% {
+                background-color: rgba(255, 255, 255, 1);
+            }
+            75% {
+                background-color: rgba(200, 230, 255, 1);
+            }
+            100% {
+                background-color: rgba(135, 206, 235, 1);
+            }
+        }
+
+        .info {
+            color: white;
+            text-align: center;
+            font-size: 0.95rem;
+            max-width: 600px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .info p {
+            margin-bottom: 10px;
+        }
+
+        /* Versão responsiva para diferentes tamanhos */
+        @media (max-width: 480px) {
+            .container {
+                width: 90vw;
+                height: 160vw;
+                max-width: 300px;
+                max-height: 533px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .info {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 481px) {
+            .container {
+                width: 225px;
+                height: 400px;
+            }
+        }
+
+        footer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        footer a:hover {
+            color: white;
+            border-bottom-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>🌅 Animação do Sol</h1>
+        <p class="subtitle">Nascer e Pôr do Sol em Looping Infinito</p>
+        
+        <div class="container">
+            <div class="sky">
+                <div class="sky-color"></div>
+                <div class="sun"></div>
+            </div>
+        </div>
+
+        <div class="info">
+            <p>Observe o sol se movendo em um arco suave da esquerda para a direita.</p>
+            <p>Veja como o céu muda de azul para branco conforme o sol sobe e desce.</p>
+        </div>
+    </div>
+
+    <footer>
+        <a href="https://github.com" target="_blank">GitHub</a>
+    </footer>
+</body>
+</html>
